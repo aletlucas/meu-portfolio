@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1",
+    "title": "Power Pulse",
+    "role": "IA & Automation Architect",
+    "status": "Live",
+    "tags": ["n8n", "OpenAI", "API Integration", "No-Code"],
+    "description": "Desenvolvimento de orquestradores inteligentes para automação de processos críticos e escala operacional.",
+    "storytelling": {
+      "context": "Empresas enfrentando gargalos em processos manuais de qualificação de leads e atendimento.",
+      "solution": "Implementação de workflows no n8n integrando CRMs, WhatsApp e modelos de linguagem (IA) para automação de ponta a ponta.",
+      "impact": "Redução significativa no tempo de resposta e eliminação de erros operacionais em fluxos de alta demanda."
+    }
+  }
+]
