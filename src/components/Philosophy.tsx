@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 export const Philosophy: React.FC = () => {
   return (
     <section className="container" id="about">
-      <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '5rem', alignItems: 'center' }}>
+      <div className="philosophy-grid">
         <motion.div 
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}

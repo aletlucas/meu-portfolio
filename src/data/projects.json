@@ -1,15 +1,30 @@
 [
   {
     "id": "1",
-    "title": "Power Pulse",
-    "role": "IA & Automation Architect",
-    "status": "Live",
-    "tags": ["n8n", "OpenAI", "API Integration", "No-Code"],
-    "description": "Desenvolvimento de orquestradores inteligentes para automação de processos críticos e escala operacional.",
+    "title": "Power Pulse — AI Fitness",
+    "role": "Lead Architect & Developer",
+    "status": "MVP_LIVE",
+    "image": "/assets/projects/power-pulse.png",
+    "tags": ["React", "AI Engine", "Fitness", "Data Science"],
+    "description": "Desenvolvimento de um ecossistema inteligente de Educação Física que utiliza IA para transformar métricas biométricas em planos de treino e dieta hiper-personalizados.",
     "storytelling": {
-      "context": "Empresas enfrentando gargalos em processos manuais de qualificação de leads e atendimento.",
-      "solution": "Implementação de workflows no n8n integrando CRMs, WhatsApp e modelos de linguagem (IA) para automação de ponta a ponta.",
-      "impact": "Redução significativa no tempo de resposta e eliminação de erros operacionais em fluxos de alta demanda."
+      "context": "Atletas e entusiastas do fitness enfrentando a falta de personalização em aplicativos genéricos e o alto custo de consultorias presenciais.",
+      "solution": "Uma plataforma que processa o perfil de saúde do usuário via IA, gerando treinos dinâmicos que se adaptam ao progresso em tempo real, integrando nutrição e performance lab.",
+      "impact": "MVP funcional com sistema de retenção gamificado, dashboards de evolução técnica e arquitetura escalável preparada para milhares de usuários ativos."
+    }
+  },
+  {
+    "id": "2",
+    "title": "Agentic Workflow Systems",
+    "role": "AI Engineer",
+    "status": "PRODUCTION",
+    "image": null,
+    "tags": ["n8n", "OpenAI", "Automation", "Architecture"],
+    "description": "Arquitetura de sistemas de agentes autônomos para orquestração de processos complexos, reduzindo a carga cognitiva e eliminando gargalos operacionais.",
+    "storytelling": {
+      "context": "Empresas com processos manuais fragmentados que impediam o crescimento exponencial e geravam erros críticos.",
+      "solution": "Implementação de workflows inteligentes no n8n que coordenam múltiplos agentes de IA para tomada de decisão, atendimento e análise de dados.",
+      "impact": "Redução de 70% no tempo de resposta operacional e automação completa de fluxos que antes exigiam intervenção humana constante."
     }
   }
 ]

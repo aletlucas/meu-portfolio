@@ -1,5 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { ExternalLink, Database, Cpu, Activity } from "lucide-react";
+import { TiltWrapper } from "./TiltWrapper";
 
 interface Project {
   id: string;
@@ -17,61 +19,81 @@ interface Project {
 
 export const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 30 }}
+    <TiltWrapper>
+      <motion.div 
+        initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true }}
       className="project-card glass"
-      style={{ 
-        padding: '4rem', 
-        marginBottom: '6rem', 
-        display: 'grid', 
-        gridTemplateColumns: 'minmax(300px, 1fr) 1fr', 
-        gap: '4rem',
-        alignItems: 'start'
+      style={{
+        padding: '2.5rem',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '2.5rem',
+        border: '1px solid var(--glass-border)',
+        position: 'relative',
+        overflow: 'hidden'
       }}
     >
-      <div className="project-info">
-        <span className="sub-label" style={{ marginBottom: '0.5rem' }}>
-          {project.role} — {project.status}
-        </span>
-        <h2 style={{ fontSize: '3rem', marginTop: '1rem', marginBottom: '2rem', lineHeight: 1 }}>{project.title}</h2>
-        <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '3rem', lineHeight: 1.6, maxWidth: '100%' }}>
-          {project.description}
-        </p>
+      {/* HUD Header */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+          <div style={{ width: '12px', height: '12px', borderRadius: '2px', background: 'var(--accent-color)', boxShadow: '0 0 10px var(--accent-glow)' }}></div>
+          <span className="mono" style={{ fontSize: '0.75rem', letterSpacing: '0.2em', opacity: 0.6 }}>ID: {project.id} // {project.status}</span>
+        </div>
+        <ExternalLink size={18} style={{ opacity: 0.4 }} />
+      </div>
+
+
+
+      {/* Content */}
+      <div>
+        <h3 style={{ fontSize: '2.25rem', marginBottom: '1rem', letterSpacing: '-0.02em' }}>{project.title}</h3>
+        <p style={{ color: 'var(--text-dim)', fontSize: '1.1rem', lineHeight: 1.6, marginBottom: '2rem' }}>{project.description}</p>
         
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           {project.tags.map(tag => (
-            <span key={tag} style={{ 
-              fontSize: '0.75rem', 
-              fontWeight: 600,
-              padding: '0.5rem 1rem', 
-              borderRadius: '100px', 
-              background: 'rgba(255,255,255,0.03)', 
-              border: '1px solid rgba(255,255,255,0.1)',
-              color: 'var(--text-primary)'
-            }}>
+            <span key={tag} className="glass mono" style={{ padding: '0.5rem 1rem', fontSize: '0.7rem', border: '1px solid var(--glass-border)' }}>
               {tag}
             </span>
           ))}
         </div>
       </div>
 
-      <div className="project-story" style={{ paddingLeft: '2rem', borderLeft: '1px solid var(--glass-border)' }}>
-        <div style={{ marginBottom: '2.5rem' }}>
-          <h4 style={{ fontSize: '0.8rem', color: 'var(--accent-color)', textTransform: 'uppercase', marginBottom: '0.75rem', letterSpacing: '0.1em' }}>Contexto</h4>
-          <p style={{ fontSize: '1.05rem', lineHeight: 1.7, color: 'var(--text-primary)' }}>{project.storytelling.context}</p>
+      {/* Narrative Technical Grid */}
+      <div style={{ 
+        display: 'grid', 
+        gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', 
+        gap: '1.5rem', 
+        paddingTop: '2.5rem', 
+        borderTop: '1px solid var(--glass-border)',
+        marginTop: 'auto'
+      }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', opacity: 0.5 }}>
+            <Activity size={12} className="text-accent" />
+            <span className="mono" style={{ fontSize: '10px', letterSpacing: '0.1em' }}>CONTEXTO</span>
+          </div>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-dim)', lineHeight: 1.4 }}>{project.storytelling.context}</p>
         </div>
-        <div style={{ marginBottom: '2.5rem' }}>
-          <h4 style={{ fontSize: '0.8rem', color: 'var(--accent-color)', textTransform: 'uppercase', marginBottom: '0.75rem', letterSpacing: '0.1em' }}>Arquitetura</h4>
-          <p style={{ fontSize: '1.05rem', lineHeight: 1.7, color: 'var(--text-primary)' }}>{project.storytelling.solution}</p>
+        
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', opacity: 0.5 }}>
+            <Database size={12} className="text-accent" />
+            <span className="mono" style={{ fontSize: '10px', letterSpacing: '0.1em' }}>ARQUITETURA</span>
+          </div>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-dim)', lineHeight: 1.4 }}>{project.storytelling.solution}</p>
         </div>
-        <div>
-          <h4 style={{ fontSize: '0.8rem', color: 'var(--accent-color)', textTransform: 'uppercase', marginBottom: '0.75rem', letterSpacing: '0.1em' }}>Resultado Estratégico</h4>
-          <p style={{ fontSize: '1.05rem', lineHeight: 1.7, color: 'var(--text-primary)' }}>{project.storytelling.impact}</p>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', opacity: 0.5 }}>
+            <Cpu size={12} className="text-accent" />
+            <span className="mono" style={{ fontSize: '10px', letterSpacing: '0.1em' }}>RESULTADO</span>
+          </div>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-primary)', lineHeight: 1.4, fontWeight: 600 }}>{project.storytelling.impact}</p>
         </div>
       </div>
     </motion.div>
+    </TiltWrapper>
   );
 };

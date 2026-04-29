@@ -1,106 +1,91 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Terminal, Shield, Zap, Activity } from "lucide-react";
 
 export const Hero: React.FC = () => {
   return (
     <section className="hero container" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative' }}>
-      <header style={{ 
-        position: 'fixed', 
-        top: 0, 
-        left: 0, 
-        width: '100%', 
-        padding: '1.5rem 4rem', 
-        display: 'flex', 
-        justifyContent: 'space-between', 
-        alignItems: 'center', 
-        zIndex: 100,
-        backgroundColor: 'rgba(3, 3, 3, 0.4)',
-        backdropFilter: 'blur(10px)',
-        WebkitBackdropFilter: 'blur(10px)',
-        borderBottom: '1px solid var(--glass-border)'
-      }}>
-        <div style={{ fontSize: '1.5rem', fontWeight: 900, letterSpacing: '-0.06em', color: 'var(--text-primary)' }}>ALEXANDRE. T</div>
-        <div style={{ display: 'flex', gap: '3rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-          <a href="#projects" style={{ textDecoration: 'none', color: 'inherit' }}>Projetos</a>
-          <a href="#about" style={{ textDecoration: 'none', color: 'inherit' }}>Sobre</a>
-          <a href="#contact" style={{ textDecoration: 'none', color: 'var(--accent-color)' }}>Agenda</a>
-        </div>
-      </header>
 
-      <div style={{ maxWidth: '1000px', zIndex: 5 }}>
-        <motion.span 
-          initial={{ opacity: 0, x: -20 }}
+
+
+      <div style={{ maxWidth: '1000px', zIndex: 5, marginTop: '4rem' }}>
+
+
+        <motion.span
+          initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
+          transition={{ duration: 0.8, delay: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="sub-label"
         >
-          AI Solutions Architect & Storyteller
+          AI Solutions Architect & Agent Engineer
         </motion.span>
-        
+
         <div style={{ overflow: 'hidden' }}>
-          <motion.h1 
-            initial={{ y: "100%" }}
+          <motion.h1
+            initial={{ y: "110%" }}
             animate={{ y: 0 }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="glow-text"
-            style={{ marginBottom: '0.5rem' }}
+            style={{ marginBottom: '0.5rem', lineHeight: 1.1 }}
           >
             Design que Pensa.
           </motion.h1>
         </div>
         <div style={{ overflow: 'hidden' }}>
-          <motion.h1 
-            initial={{ y: "100%" }}
+          <motion.h1
+            initial={{ y: "110%" }}
             animate={{ y: 0 }}
-            transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1, delay: 1.05, ease: [0.16, 1, 0.3, 1] }}
             className="glow-text"
-            style={{ color: 'var(--accent-color)', opacity: 0.9 }}
+            style={{ color: 'var(--accent-color)', opacity: 0.94, lineHeight: 1.1 }}
           >
             Código que Conecta.
           </motion.h1>
         </div>
 
-        <motion.p 
-          initial={{ opacity: 0, y: 30 }}
+        <motion.p
+          initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 0.5, ease: "easeOut" }}
-          style={{ marginTop: '3.5rem', fontSize: '1.4rem', lineHeight: 1.5, maxWidth: '750px', letterSpacing: '-0.01em' }}
+          transition={{ duration: 0.9, delay: 1.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+          style={{ marginTop: '3rem', fontSize: '1.35rem', lineHeight: 1.6, maxWidth: '720px', letterSpacing: '-0.005em', color: 'var(--text-dim)', fontWeight: 400 }}
         >
-          Não apenas construo automações; crio experiências inteligentes que reduzem a carga cognitiva e aceleram o crescimento. Obsessão por arquitetura limpa e resultados exponenciais.
+          Não apenas construo automações; crio <span style={{ color: 'white' }}>experiências inteligentes</span> que reduzem a carga cognitiva e aceleram o crescimento exponencial.
         </motion.p>
 
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.5, delay: 0.8 }}
-          style={{ marginTop: '5rem', display: 'flex', gap: '2.5rem', alignItems: 'center' }}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1.6, ease: [0.25, 0.46, 0.45, 0.94] }}
+          style={{ marginTop: '4.5rem', display: 'flex', gap: '2.5rem', alignItems: 'center', flexWrap: 'wrap' }}
         >
-          <a href="#projects" style={{ 
-            padding: '1.5rem 3.5rem', 
-            background: 'var(--accent-color)', 
-            color: '#fff', 
-            borderRadius: '100px', 
-            textDecoration: 'none', 
-            fontWeight: 800,
-            fontSize: '1.1rem',
-            transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-            boxShadow: '0 15px 45px rgba(0, 118, 255, 0.25)'
-          }}>
-            Ver Cases de Estudo
-          </a>
-          <div style={{ width: '1px', height: '50px', background: 'var(--glass-border)' }}></div>
-          <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', fontWeight: 500, letterSpacing: '0.05em' }}>Focado em n8n & Agentes Autônomos</span>
+          <motion.a
+            href="#projects"
+            whileHover={{
+              scale: 1.06,
+              boxShadow: '0 0 60px var(--accent-glow)',
+              y: -2
+            }}
+            whileTap={{ scale: 0.98 }}
+            style={{
+              padding: '1.4rem 3.2rem',
+              background: 'var(--accent-color)',
+              color: '#fff',
+              borderRadius: '100px',
+              textDecoration: 'none',
+              fontWeight: 700,
+              fontSize: '1.05rem',
+              letterSpacing: '0.02em',
+              transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+              boxShadow: '0 12px 40px rgba(0, 118, 255, 0.3)',
+              willChange: 'transform'
+            }}>
+            RUN_DISCOVERY()
+          </motion.a>
         </motion.div>
       </div>
 
-      {/* Scroll indicator with perspective */}
-      <motion.div 
-        animate={{ y: [0, 15, 0] }}
-        transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-        style={{ position: 'absolute', bottom: '4rem', left: '50%', transform: 'translateX(-50%)', opacity: 0.4 }}
-      >
-        <div style={{ width: '1px', height: '60px', background: 'linear-gradient(to bottom, var(--accent-color), transparent)' }}></div>
-      </motion.div>
+
     </section>
   );
 };
+
