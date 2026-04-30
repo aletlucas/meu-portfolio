@@ -1,5 +1,6 @@
 import projectsData from "./data/projects.json";
 import { Hero } from "./components/Hero";
+import { About } from "./components/About";
 import { Philosophy } from "./components/Philosophy";
 import { ProjectCard } from "./components/ProjectCard";
 import { Background3D } from "./components/Background3D";
@@ -41,14 +42,16 @@ function App() {
         </div>
 
         <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.2em' }}>
+          <a href="#about" className="mono hover:text-white transition-colors" style={{ textDecoration: 'none', color: 'inherit' }}>Whoami</a>
           <a href="#projects" className="mono hover:text-white transition-colors" style={{ textDecoration: 'none', color: 'inherit' }}>Archive</a>
-          <a href="#systems" className="mono hover:text-white transition-colors" style={{ textDecoration: 'none', color: 'inherit', display: 'none' /* Hide on very small screens if needed, wait no, let's keep it but reduce gap */ }}>Systems</a>
+          <a href="#systems" className="mono hover:text-white transition-colors" style={{ textDecoration: 'none', color: 'inherit', display: 'none' }}>Systems</a>
           <a href="#contact" className="mono" style={{ textDecoration: 'none', color: 'var(--accent-color)' }}>Uplink</a>
         </div>
       </header>
       
       <main>
         <Hero />
+        <About />
         
         <Philosophy />
 
@@ -147,9 +150,9 @@ function App() {
       <footer className="container" style={{ padding: '6rem 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--glass-border)', fontSize: '0.8rem', color: 'var(--text-dim)', gap: '2rem', position: 'relative', zIndex: 10 }}>
         <div className="mono" style={{ fontWeight: 800, letterSpacing: '0.1em', color: 'var(--text-primary)' }}>ALEXANDRE.T // SYSTEMS_V2</div>
         <div style={{ display: 'flex', gap: '3rem' }}>
-          <a href="#" className="mono hover:text-white transition-colors" style={{ color: 'inherit', textDecoration: 'none' }}>LinkedIn</a>
-          <a href="#" className="mono hover:text-white transition-colors" style={{ color: 'inherit', textDecoration: 'none' }}>GitHub</a>
-          <a href="#" className="mono hover:text-white transition-colors" style={{ color: 'inherit', textDecoration: 'none' }}>Instagram</a>
+          <a href="https://www.linkedin.com/in/alexandre-lucas-ai-engineer" target="_blank" rel="noopener noreferrer" className="mono hover:text-white transition-colors" style={{ color: 'inherit', textDecoration: 'none' }}>LINKEDIN</a>
+          <a href="https://github.com/aletlucas" target="_blank" rel="noopener noreferrer" className="mono hover:text-white transition-colors" style={{ color: 'inherit', textDecoration: 'none' }}>GITHUB</a>
+          <a href="https://www.instagram.com/aletlucas/" target="_blank" rel="noopener noreferrer" className="mono hover:text-white transition-colors" style={{ color: 'inherit', textDecoration: 'none' }}>INSTAGRAM</a>
         </div>
         <div className="mono" style={{ opacity: 0.3 }}>
           ©2024 DESIGN_ENGINEERING
