@@ -1,6 +1,5 @@
-import React from "react";
+// No icons used in this component currently
 import { motion } from "framer-motion";
-import { Terminal, Shield, Zap, Activity } from "lucide-react";
 
 export const Hero: React.FC = () => {
   return (

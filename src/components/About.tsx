@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Cpu, Users, Dumbbell, BookOpen, Zap, Rocket, Activity, Code2, HeartPulse } from "lucide-react";
+import { Cpu, Users, Dumbbell, BookOpen, Zap, Activity, HeartPulse } from "lucide-react";
 
 export const About: React.FC = () => {
   return (
